@@ -71,7 +71,7 @@ Nginx servers and checks backend health.
 ``` text
                     Browser
                        |
-                    HAProxy/Virtual IP/Elastic IP(AWS)
+                   HAProxy(Load balancer)
                    /       \
                   /         \
               Nginx-1     Nginx-2
@@ -87,7 +87,7 @@ Nginx servers and checks backend health.
 
 <b>HAProxy:</b> A load balancer that distributes incoming requests between backend servers.<br>
 <b>Real IP:</b> Address of an individual server.<br>
-<b>Virtual IP:</b> Shared address that can move between servers.<br>
+<b>Virtual IP:</b> Shared address that can move between servers or HAProxy.<br>
 <b>Elastic IP:</b> Static public IPv4 address provided by AWS.
 
 ```
