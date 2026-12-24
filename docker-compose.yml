@@ -6,7 +6,7 @@ services:
         container_name: haproxy
         ports:
             - "10000:10000"
-            #- "8080:80" // For Local Development
+            #- "8080:80" # For Local Development
         volumes:
             - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
         depends_on:
