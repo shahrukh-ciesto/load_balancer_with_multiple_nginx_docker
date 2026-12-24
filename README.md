@@ -25,7 +25,7 @@
   <strong>A practical implementation of load balancing, high availability, health checks, and backend failure handling.</strong>
 </p>
 
-## 🚀 About This Project
+## About This Project
 
 This project demonstrates how to address a real-world infrastructure
 problem using multiple Nginx servers and HAProxy.
@@ -37,7 +37,7 @@ Multiple Nginx instances run behind HAProxy using Docker and Docker
 Compose. HAProxy distributes incoming HTTP requests between available
 Nginx servers and checks backend health.
 
-## 1. ❌ Old Architecture — Single Nginx Server
+## 1. Old Architecture - Single Nginx Server
 
 **Problem: Single Point of Failure (SPOF)**
 
@@ -64,7 +64,7 @@ Nginx servers and checks backend health.
 - App-1 and App-2 may still be running, but users cannot reach them.
 - Nginx becomes a Single Point of Failure (SPOF).
 
-## 2. ✅ New Architecture — Multiple Nginx Servers
+## 2. New Architecture - Multiple Nginx Servers
 
 **Solution: HAProxy Load Balancing**
 
@@ -121,7 +121,7 @@ HAProxy = Receptionist: Distributes visitors to available departments.
 | Redis          | Cache and session storage        |
 | MySQL          | Database                         |
 
-## 4. 🐳 Docker Container Architecture
+## 4. Docker Container Architecture
 
 The project uses seven Docker containers.
 
@@ -135,7 +135,7 @@ The project uses seven Docker containers.
 |   6 | Redis     | Cache and sessions             |
 |   7 | MySQL     | Database                       |
 
-## 5. ⚙️ Implementation
+## 5. Implementation
 
 Run the following commands from the directory containing your
 `docker-compose.yml` or `compose.yaml` file.
@@ -173,7 +173,7 @@ application container:
 php artisan key:generate
 ```
 
-## 6. 🧪 Practical Testing — Load Balancing
+## 6. Practical Testing - Load Balancing
 
 Send an HTTP request through HAProxy:
 
@@ -207,7 +207,7 @@ The response header identifies which Nginx backend handled the request.
 > configuration and backend health. The `X-Nginx-Node` response header
 > must be configured by the Nginx or application setup.
 
-## 7. 🔴 Practical Testing — Nginx Server Failure
+## 7. Practical Testing - Nginx Server Failure
 
 ### Scenario: Nginx-1 Goes Down
 
@@ -255,7 +255,7 @@ backend pool.
 | Nginx-1 recovery      | Start Nginx-1            | Nginx-1 rejoins the backend pool after passing health checks |
 | Backend health checks | Simulate backend failure | Unhealthy backend is removed from traffic                    |
 
-## 9. 🎯 Project Outcomes
+## 9. Project Outcomes
 
 - Reduced dependency on a single Nginx server.
 - Implemented multiple Nginx instances.
@@ -264,7 +264,7 @@ backend pool.
 - Demonstrated unhealthy-backend removal from traffic.
 - Tested application availability during an individual Nginx failure.
 
-## 10. 💡 Key Learnings
+## 10. Key Learnings
 
 - High Availability (HA)
 - Load Balancing
@@ -277,7 +277,7 @@ backend pool.
 - Redis and MySQL Integration
 - Backend Failure Simulation
 
-## 11. 🌐 Production Considerations
+## 11. Production Considerations
 
 This project is a local Docker-based demonstration. All containers run
 on one Windows machine.
@@ -292,7 +292,7 @@ For production deployment, the architecture can be extended with:
 - MySQL replication and automatic failover.
 - Monitoring, backups, and disaster recovery.
 
-## 🏆 Final Outcome
+## Final Outcome
 
 This project demonstrates how to reduce a single point of failure at the
 Nginx layer by running multiple Nginx servers behind HAProxy.
@@ -311,7 +311,7 @@ Load Balancing is not magic!
 - Entire machine down → All containers on that machine can become unavailable.
 This is why production systems need redundancy at multiple layers, ideally across separate machines or availability zones.
 
-Takeaway: Having two backup employees helps when one is sick. But if both are sick, the shop closes! 😄
+Takeaway: Having two backup employees helps when one is sick. But if both are sick, the shop closes! 
 
 SOLUTIONS : Keep two HAProxy servers too(Put this on another building connect with Virtual IP).
                  Browser
